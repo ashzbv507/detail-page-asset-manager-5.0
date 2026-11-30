@@ -18,6 +18,8 @@ const screens = [
   'app/components/HtmlCodeDrawer.tsx', 'app/components/ShareLinkPopover.tsx',
   'app/components/SortableImageList.tsx', 'app/components/ImageTargetSelect.tsx',
   'app/components/HtmlPreviewCell.tsx',
+  'app/components/FeatureGuide.tsx',
+  'app/components/FeatureGuideScene.tsx',
 ];
 
 test('one shared set of decorative Lucide defaults', () => {
