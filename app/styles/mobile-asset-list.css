@@ -1,0 +1,134 @@
+/* Hallmark · component: asset accordion · existing design tokens and icons retained
+ * pre-emit critique: P4 H4 E4 S5 R5 V4 · mobile layout only */
+.mobile-item-vendors { display: none; }
+
+@media (max-width: 47.9375rem) {
+  /* Let the existing page surface show between independent product groups. */
+  .workspace,
+  .share-workspace {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .workspace .table-shell { background: transparent; }
+  .workspace .table-shell .table-scroll { padding: 0 0 12px; }
+
+  .workspace .table-shell .table-scroll tr.product-row {
+    display: block;
+    min-height: 64px;
+    margin-top: 12px;
+    border-radius: var(--radius-lg);
+  }
+  .workspace .table-shell .table-scroll tr.product-row:first-child { margin-top: 0; }
+  .workspace .table-shell .table-scroll tr.product-row:has(+ tr.item-row) {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .workspace .table-shell .table-scroll .product-row > td:first-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    height: auto;
+    padding: 8px 16px;
+    border: 0 !important;
+  }
+  .workspace .table-shell .table-scroll .product-row > td:not(:first-child) { display: none; }
+  .workspace .table-shell .table-scroll .product-row b {
+    order: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .workspace .table-shell .table-scroll .product-row .expand {
+    order: 1;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+
+  /* Product / item / existing HTML actions / existing store action. */
+  .workspace .table-shell .table-scroll tr.item-row {
+    grid-template-columns: minmax(0, .8fr) minmax(88px, 1.2fr) 88px 44px;
+    align-items: center;
+    column-gap: 2px;
+    min-height: 56px;
+    padding: 4px 16px;
+  }
+  .workspace .table-shell .table-scroll tr.item-row:has(+ tr.product-row),
+  .workspace .table-shell .table-scroll tr.item-row:last-child {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="제품명"],
+  .workspace .table-shell .table-scroll .item-row > td[data-label="품목"] {
+    display: block;
+    min-height: 44px;
+    height: auto;
+    padding: 12px 0;
+    grid-row: 1;
+    overflow: hidden;
+  }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="제품명"] {
+    grid-column: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: .55;
+  }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="품목"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    grid-column: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .workspace .table-shell .table-scroll .item-name { min-width: 0; }
+  .workspace .table-shell .table-scroll .mobile-item-vendors { display: inline-flex; }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="HTML"],
+  .workspace .table-shell .table-scroll .item-row > td[data-label="링크"] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+  }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="HTML"] { grid-column: 3; }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="링크"] { grid-column: 4; }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="제품명"]::before,
+  .workspace .table-shell .table-scroll .item-row > td[data-label="품목"]::before,
+  .workspace .table-shell .table-scroll .item-row > td[data-label="HTML"]::before,
+  .workspace .table-shell .table-scroll .item-row > td[data-label="링크"]::before { content: none; }
+
+  /* Reuse the actual copy/preview/link controls; do not duplicate their logic. */
+  .workspace .table-shell .table-scroll .html-preview-cell { width: 88px; gap: 0; }
+  .workspace .table-shell .table-scroll .html-preview-cell > span { display: none; }
+  .workspace .table-shell .table-scroll .html-preview-cell > button,
+  .workspace .table-shell .table-scroll .store-link {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+  }
+  .workspace .table-shell .table-scroll .html-preview-cell > .copy-cell-button { order: 0; }
+  .workspace .table-shell .table-scroll .html-preview-cell > .preview-cell-button { order: 1; }
+
+  /* Notes stay available in the detail panel; only vendor badges accompany the item. */
+  .workspace .table-shell .table-scroll .item-row > td[data-label="참고사항"] { display: none; }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="옵션"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: 4px 0 10px;
+  }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="옵션"]:empty { display: none; }
+  .workspace .table-shell .table-scroll .item-row > td[data-label="옵션"] { overflow-wrap: anywhere; }
+  .workspace .table-shell .table-scroll .item-row.share-selected {
+    background: color-mix(in srgb, var(--accent) 11%, var(--color-surface-row));
+  }
+}

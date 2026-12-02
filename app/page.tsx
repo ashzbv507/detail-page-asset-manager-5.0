@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowLeftRight, ArrowRight, Check, ChevronDown, ChevronRight
 import { iconProps } from "./lib/icon-props";
 import { duplicateTaskSeed, duplicateTaskContentKey, DUPLICATE_TASK_MESSAGE } from "./lib/task-duplicate";
 import { HtmlPreviewCell } from "./components/HtmlPreviewCell";
+import { MobileItemVendors } from "./components/MobileItemVendors";
 import { FeatureGuide } from "./components/FeatureGuide";
 import { generateGeneralHtml, generateKurlyHtml, withPreviewImageVersion } from "./lib/html";
 import { productGroupLabel } from "./lib/product-grouping";
@@ -668,7 +669,7 @@ function GroupRows({ group, onSelect, onNotice, shareMode, selectedIds, onToggle
     {expanded && group.items?.map((item) => {
       const isSelected = selectedIds.has(taskKey(item));
       return <tr className={`item-row ${shareMode && isSelected ? "share-selected" : ""} ${shareMode ? "share-selectable" : ""}`} key={taskKey(item)} onClick={(event) => { if ((event.target as Element).closest("button,a")) return; if (shareMode) onToggleShare(item); else onSelect(item); }} onContextMenu={(event) => { if (shareMode) return; event.preventDefault(); window.dispatchEvent(new CustomEvent<RowContextMenu>("asset-row-context-menu", { detail: { task: item, x: event.clientX, y: event.clientY } })); }}>
-        <td data-label="제품명">{item.product}</td><td data-label="품목">{item.item}</td>{showOptionColumn && <td data-label="옵션">{item.option}</td>}
+        <td data-label="제품명">{item.product}</td><td data-label="품목"><span className="item-name">{item.item}</span><MobileItemVendors vendors={item.vendors} classForVendor={vendorClass} /></td>{showOptionColumn && <td data-label="옵션">{item.option}</td>}
         <td data-label="링크">{item.storeLink ? <a className="store-link" href={item.storeLink} target="_blank" rel="noopener noreferrer" title="자사몰 상품 열기" aria-label={`${item.product} ${item.item} 자사몰 상품 열기`} onClick={(event) => event.stopPropagation()}><ExternalLink {...iconProps} /></a> : null}</td>
         <td data-label="HTML"><HtmlPreviewCell html={item.html} copyDisabled={shareMode} onNotice={onNotice} onCopy={(value) => void copyText(value).then(() => window.dispatchEvent(new Event("asset-cell-copied")))} /></td><td className="nas-column" data-label={`썸네일 ${storageLocationLabel(item.brandKey)}`}><CellCopy value={item.thumbnailNas} disabled={shareMode} /></td><td className="nas-column" data-label={`상세페이지 ${storageLocationLabel(item.brandKey)}`}><CellCopy value={item.detailNas} disabled={shareMode} /></td><td className="nas-column" data-label={`촬영본 ${storageLocationLabel(item.brandKey)}`}><CellCopy value={item.shootingNas} disabled={shareMode} /></td>
         <td data-label="참고사항"><div className="table-note"><div className="vendor-badges">{(item.vendors ?? []).map((vendor) => <span className={`vendor-badge ${vendorClass(vendor)}`} key={vendor}>{vendor}</span>)}</div>{item.note && <span className="table-note-text">{item.note}</span>}</div></td>
