@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./tailadmin-preview.css";
 
 export const metadata: Metadata = {
   title: "Detail Page Asset Manager 5.0",

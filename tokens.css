@@ -1,0 +1,56 @@
+/* Local design preview: original UI, retained badges and requested brand colors.
+   Namespaced tokens do not override the original application's design system. */
+:root {
+  --preview-point: #465FFF;
+  --preview-point-hover: #3641F5;
+  --preview-point-text: #465FFF;
+  --preview-point-ink: #FFFFFF;
+  --preview-point-rgb: 70 95 255;
+  --preview-page: #F8FAFD;
+  --preview-table-header: #E4E9F0;
+  --preview-count-bg: #F2F4F7;
+  --preview-count-ink: #344054;
+  --preview-pill-radius: 999px;
+  --preview-vendor-purple: #6938EF;
+  --preview-vendor-purple-soft: #EBE9FE;
+  --preview-vendor-purple-selected: #DDDAFE;
+  --preview-vendor-blue: #026AA2;
+  --preview-vendor-blue-soft: #E0F2FE;
+  --preview-vendor-blue-selected: #C1E9FE;
+  --preview-vendor-pink: #C11574;
+  --preview-vendor-pink-soft: #FCE7F6;
+  --preview-vendor-pink-selected: #FCDBF2;
+  --preview-vendor-green: #027A48;
+  --preview-vendor-green-soft: #D1FADF;
+  --preview-vendor-green-selected: #C1F8D5;
+  --preview-vendor-gray: #344054;
+  --preview-vendor-gray-soft: #EAECF0;
+  --preview-vendor-gray-selected: #D0D5DD;
+  --preview-vendor-orange: #C4320A;
+  --preview-vendor-orange-soft: #FFEAD5;
+  --preview-vendor-orange-selected: #FEE6C8;
+}
+body[data-brand="imbedding"]:has(.ta-preview) {
+  --preview-point: #1BD0D5;
+  --preview-point-hover: #16BABF;
+  --preview-point-text: #1BD0D5;
+  --preview-point-ink: #1F2223;
+  --preview-point-rgb: 27 208 213;
+  --preview-page: #F7F9F9;
+}
+body[data-brand="serendiment"]:has(.ta-preview) {
+  --preview-point: #AAD527;
+  --preview-point-hover: #97BF21;
+  --preview-point-text: #AAD527;
+  --preview-point-ink: #21231F;
+  --preview-point-rgb: 170 213 39;
+  --preview-page: #F8F9F7;
+}
+body[data-brand="sommier"]:has(.ta-preview) {
+  --preview-point: #5C20D4;
+  --preview-point-hover: #521BBE;
+  --preview-point-text: #5C20D4;
+  --preview-point-ink: #FFFFFF;
+  --preview-point-rgb: 92 32 212;
+  --preview-page: #F8F7F9;
+}
