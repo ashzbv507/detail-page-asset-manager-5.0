@@ -10,6 +10,7 @@
   --preview-table-header: #E4E9F0;
   --preview-count-bg: #F2F4F7;
   --preview-count-ink: #344054;
+  --preview-count-brand-ink: #41516B;
   --preview-pill-radius: 999px;
   --preview-vendor-purple: #6938EF;
   --preview-vendor-purple-soft: #EBE9FE;
@@ -31,6 +32,7 @@
   --preview-vendor-orange-selected: #FEE6C8;
 }
 body[data-brand="imbedding"]:has(.ta-preview) {
+  --preview-count-brand-ink: #365C5C;
   --preview-point: #1BD0D5;
   --preview-point-hover: #16BABF;
   --preview-point-text: #1BD0D5;
@@ -39,14 +41,16 @@ body[data-brand="imbedding"]:has(.ta-preview) {
   --preview-page: #F7F9F9;
 }
 body[data-brand="serendiment"]:has(.ta-preview) {
-  --preview-point: #AAD527;
-  --preview-point-hover: #97BF21;
-  --preview-point-text: #AAD527;
-  --preview-point-ink: #21231F;
-  --preview-point-rgb: 170 213 39;
-  --preview-page: #F8F9F7;
+  --preview-count-brand-ink: #315540;
+  --preview-point: #24613F;
+  --preview-point-hover: #1D5034;
+  --preview-point-text: #24613F;
+  --preview-point-ink: #FFFFFF;
+  --preview-point-rgb: 36 97 63;
+  --preview-page: #F7F9F8;
 }
 body[data-brand="sommier"]:has(.ta-preview) {
+  --preview-count-brand-ink: #504260;
   --preview-point: #5C20D4;
   --preview-point-hover: #521BBE;
   --preview-point-text: #5C20D4;

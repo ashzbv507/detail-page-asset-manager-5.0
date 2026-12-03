@@ -181,23 +181,23 @@ body[data-brand="imbedding"] {
 }
 
 body[data-brand="serendiment"] {
-  --canvas: #f8f9f7;
+  --canvas: #f7f9f8;
   --surface: #fff;
-  --surface-muted: #f5f6f2;
-  --header: #eceee8;
+  --surface-muted: #f2f6f4;
+  --header: #e8eeeb;
   --header-ink: #303030;
-  --header-divider: #e3e5dd;
-  --row: #fbfcf8;
-  --ink: #21231f;
+  --header-divider: #dde5e1;
+  --row: #f8fcfa;
+  --ink: #1f2321;
   --body: #303030;
-  --subtle: #767f6a;
-  --hairline: rgba(60, 67, 48, 0.15);
-  --gridline: rgba(60, 67, 48, 0.13);
-  --border: rgba(60, 67, 48, 0.2);
-  --accent: #aad527;
-  --accent-pressed: #97bf21;
-  --accent-ink: #21231f;
-  --shadow-button: 0 1px 2px rgba(60, 67, 48, 0.1), 0 4px 12px rgba(170, 213, 39, 0.24);
+  --subtle: #6a7f75;
+  --hairline: rgba(47, 67, 57, 0.15);
+  --gridline: rgba(47, 67, 57, 0.13);
+  --border: rgba(47, 67, 57, 0.2);
+  --accent: #24613f;
+  --accent-pressed: #1d5034;
+  --accent-ink: #fff;
+  --shadow-button: 0 1px 2px rgba(47, 67, 57, 0.1), 0 4px 12px rgba(36, 97, 63, 0.24);
 }
 
 body[data-brand="sommier"] {

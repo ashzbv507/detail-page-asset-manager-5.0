@@ -5,7 +5,13 @@
 /* No font, layout, table, control geometry or responsive-system overrides.
    The original globals.css / reference-4.tokens.css remain the source of truth. */
 body:has(.ta-preview) { --canvas: var(--preview-page); }
+/* Expanded item rows keep the page's brand tint, with 40% white for a lighter surface.
+   Scope the token to rows so detail panels and other surfaces stay unchanged. */
+.table-scroll .item-row {
+  --color-surface-row: color-mix(in srgb, var(--canvas) 60%, white);
+}
 .ta-preview {
+  --preview-count-bg: color-mix(in srgb, var(--header) 50%, white);
   --accent: var(--preview-point);
   --accent-pressed: var(--preview-point-hover);
   --accent-ink: var(--preview-point-ink);
@@ -71,7 +77,7 @@ body:has(.ta-preview) { --canvas: var(--preview-page); }
   border: 0;
   border-radius: var(--preview-pill-radius);
   background: var(--preview-count-bg);
-  color: var(--preview-count-ink);
+  color: var(--preview-count-brand-ink);
   font-size: 12px;
   font-weight: 500;
   line-height: 20px;
