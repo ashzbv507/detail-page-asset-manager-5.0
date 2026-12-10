@@ -32,13 +32,13 @@
   --preview-vendor-orange-selected: #FEE6C8;
 }
 body[data-brand="imbedding"]:has(.ta-preview) {
-  --preview-count-brand-ink: #365C5C;
-  --preview-point: #1BD0D5;
-  --preview-point-hover: #16BABF;
-  --preview-point-text: #1BD0D5;
-  --preview-point-ink: #1F2223;
-  --preview-point-rgb: 27 208 213;
-  --preview-page: #F7F9F9;
+  --preview-count-brand-ink: #365865;
+  --preview-point: #116B86;
+  --preview-point-hover: #0E596F;
+  --preview-point-text: #116B86;
+  --preview-point-ink: #FFFFFF;
+  --preview-point-rgb: 17 107 134;
+  --preview-page: #F7F9FA;
 }
 body[data-brand="serendiment"]:has(.ta-preview) {
   --preview-count-brand-ink: #315540;

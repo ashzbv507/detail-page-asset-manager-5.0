@@ -161,23 +161,23 @@
 
 /* Brand palettes use the same UI structure while giving each workspace its own tone. */
 body[data-brand="imbedding"] {
-  --canvas: #f7f9f9;
+  --canvas: #f7f9fa;
   --surface: #fff;
-  --surface-muted: #f2f6f6;
-  --header: #e8eeee;
+  --surface-muted: #f1f5f7;
+  --header: #e7edf0;
   --header-ink: #303030;
-  --header-divider: #dde5e5;
-  --row: #f8fcfc;
+  --header-divider: #dce4e8;
+  --row: #f8fbfc;
   --ink: #1f2223;
   --body: #303030;
-  --subtle: #6a7a7f;
-  --hairline: rgba(47, 64, 67, 0.15);
-  --gridline: rgba(47, 64, 67, 0.13);
-  --border: rgba(47, 64, 67, 0.2);
-  --accent: #1bd0d5;
-  --accent-pressed: #16babf;
-  --accent-ink: #1f2223;
-  --shadow-button: 0 1px 2px rgba(47, 64, 67, 0.1), 0 4px 12px rgba(27, 208, 213, 0.24);
+  --subtle: #6a7a80;
+  --hairline: rgba(47, 62, 67, 0.15);
+  --gridline: rgba(47, 62, 67, 0.13);
+  --border: rgba(47, 62, 67, 0.2);
+  --accent: #116b86;
+  --accent-pressed: #0e596f;
+  --accent-ink: #fff;
+  --shadow-button: 0 1px 2px rgba(47, 62, 67, 0.1), 0 4px 12px rgba(17, 107, 134, 0.24);
 }
 
 body[data-brand="serendiment"] {
