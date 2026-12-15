@@ -23,6 +23,7 @@ SET vendors = COALESCE((
       WHEN '현대 ONLY' THEN 3
       WHEN '네이버 ONLY' THEN 4
       WHEN '29cm ONLY' THEN 5
+      WHEN '공동구매' THEN 6
       ELSE 100
     END,
     normalized.vendor

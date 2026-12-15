@@ -7,8 +7,9 @@ type TaskIdentity = {
   note: string;
 };
 
-const VENDOR_ORDER = ["컬리 ONLY", "오집 ONLY", "퀸잇 ONLY", "현대 ONLY", "네이버 ONLY", "29cm ONLY"] as const;
-const vendorRank = new Map<string, number>(VENDOR_ORDER.map((vendor, index) => [vendor, index]));
+export const GROUP_PURCHASE_VENDOR = "공동구매";
+export const VENDOR_OPTIONS = ["컬리 ONLY", "오집 ONLY", "퀸잇 ONLY", "현대 ONLY", "네이버 ONLY", "29cm ONLY", GROUP_PURCHASE_VENDOR] as const;
+const vendorRank = new Map<string, number>(VENDOR_OPTIONS.map((vendor, index) => [vendor, index]));
 
 export const TASK_CONFLICT_COLUMNS = "brand_key,product_name,item_name,option_name,vendors,note";
 

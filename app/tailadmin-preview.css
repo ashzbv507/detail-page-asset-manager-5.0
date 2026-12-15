@@ -104,6 +104,7 @@ body:has(.ta-preview) { --canvas: var(--preview-page); }
 .ta-preview .vendor-field button.vendor-naver { background: var(--preview-vendor-green-soft); }
 .ta-preview .vendor-field button.vendor-29cm { background: var(--preview-vendor-gray-soft); }
 .ta-preview .vendor-field button.vendor-hyundai { background: var(--preview-vendor-orange-soft); }
+.ta-preview .vendor-field button.vendor-group-purchase { background: var(--color-vendor-group-purchase-soft); }
 .ta-preview .vendor-field button[class*="vendor-"].active { box-shadow: inset 0 0 0 1px currentColor; }
 .ta-preview .vendor-field button.vendor-kurly.active { background: var(--preview-vendor-purple-selected); }
 .ta-preview .vendor-field button.vendor-ohzip.active { background: var(--preview-vendor-blue-selected); }
@@ -111,4 +112,5 @@ body:has(.ta-preview) { --canvas: var(--preview-page); }
 .ta-preview .vendor-field button.vendor-naver.active { background: var(--preview-vendor-green-selected); }
 .ta-preview .vendor-field button.vendor-29cm.active { background: var(--preview-vendor-gray-selected); }
 .ta-preview .vendor-field button.vendor-hyundai.active { background: var(--preview-vendor-orange-selected); }
+.ta-preview .vendor-field button.vendor-group-purchase.active { background: var(--color-vendor-group-purchase-selected); }
 .ta-preview .vendor-field button:hover:not(:disabled) { filter: brightness(.97); }

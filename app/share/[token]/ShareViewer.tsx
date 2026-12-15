@@ -5,6 +5,7 @@ import { storageLocationLabel } from "../../lib/storage-label";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, ChevronDown, ChevronRight, Copy, ExternalLink, Eye, X } from "lucide-react";
 import { iconProps } from "../../lib/icon-props";
+import { GROUP_PURCHASE_VENDOR } from "../../lib/task-identity";
 import { HtmlPreviewCell } from "../../components/HtmlPreviewCell";
 import { MobileItemVendors } from "../../components/MobileItemVendors";
 import { generateGeneralHtml, generateKurlyHtml } from "../../lib/html";
@@ -172,6 +173,7 @@ export default function ShareViewer({ token }: { token: string }) {
 }
 
 function vendorClass(vendor: string) {
+  if (vendor === GROUP_PURCHASE_VENDOR) return "vendor-group-purchase";
   if (vendor.includes("컬리")) return "vendor-kurly";
   if (vendor.includes("오집")) return "vendor-ohzip";
   if (vendor.includes("퀸잇")) return "vendor-queenzit";

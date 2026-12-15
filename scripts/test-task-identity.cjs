@@ -11,7 +11,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const route = require('../app/api/tasks/route.ts');
 const { BRAND_KEYS } = require('../app/lib/task-types.ts');
-const { taskDuplicatePath, TASK_CONFLICT_COLUMNS } = require('../app/lib/task-identity.ts');
+const { taskDuplicatePath, TASK_CONFLICT_COLUMNS, VENDOR_OPTIONS } = require('../app/lib/task-identity.ts');
 
 const keys = TASK_CONFLICT_COLUMNS.split(',');
 const eqValue = (filter) => filter.slice(3);
@@ -140,6 +140,21 @@ test('legacy null note and empty note still count as the same task', async (t) =
   db.rows[0].note = null;
   assert.equal((await create({ productName: 'P', itemName: 'I', note: '', images: [] })).status, 409);
   assert.equal(db.rows.length, 1);
+});
+
+test('group purchase persists without an ONLY suffix and participates in duplicate checks', async (t) => {
+  const db = database(t);
+  assert.equal(VENDOR_OPTIONS.at(-1), '공동구매');
+  assert(!VENDOR_OPTIONS.includes('공동구매 ONLY'));
+  const payload = { productName: 'P', itemName: 'I', images: [] };
+  assert.equal((await create({ ...payload, vendors: ['컬리 ONLY'] })).status, 200);
+  const created = await create({ ...payload, vendors: [' 공동구매 ', '컬리 ONLY', '공동구매'] });
+  assert.equal(created.status, 200);
+  const [task] = (await created.json()).tasks;
+  assert.deepEqual(task.vendors, ['컬리 ONLY', '공동구매']);
+  assert.deepEqual(db.rows[1].vendors, task.vendors);
+  assert.equal((await create({ ...payload, vendors: ['컬리 ONLY', '공동구매'] })).status, 409);
+  assert.equal(db.rows.length, 2);
 });
 
 test('concurrent identical create cannot overwrite without confirmation', async (t) => {

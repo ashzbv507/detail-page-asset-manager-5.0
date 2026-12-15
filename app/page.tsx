@@ -5,6 +5,7 @@ import { storageLocationLabel } from "./lib/storage-label";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { ArrowLeft, ArrowLeftRight, ArrowRight, Check, ChevronDown, ChevronRight, Copy, ExternalLink, Eye, ImagePlus, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import { iconProps } from "./lib/icon-props";
+import { GROUP_PURCHASE_VENDOR, VENDOR_OPTIONS } from "./lib/task-identity";
 import { duplicateTaskSeed, duplicateTaskContentKey, DUPLICATE_TASK_MESSAGE } from "./lib/task-duplicate";
 import { HtmlPreviewCell } from "./components/HtmlPreviewCell";
 import { MobileItemVendors } from "./components/MobileItemVendors";
@@ -79,7 +80,6 @@ function serverBrandSnapshot(): BrandKey {
   return "amante";
 }
 
-const VENDOR_OPTIONS = ["컬리 ONLY", "오집 ONLY", "퀸잇 ONLY", "현대 ONLY", "네이버 ONLY", "29cm ONLY"] as const;
 
 async function copyText(value: string) {
   try {
@@ -679,6 +679,7 @@ function GroupRows({ group, onSelect, onNotice, shareMode, selectedIds, onToggle
 }
 
 function vendorClass(vendor: string) {
+  if (vendor === GROUP_PURCHASE_VENDOR) return "vendor-group-purchase";
   if (vendor.includes("컬리")) return "vendor-kurly";
   if (vendor.includes("오집")) return "vendor-ohzip";
   if (vendor.includes("퀸잇")) return "vendor-queenzit";

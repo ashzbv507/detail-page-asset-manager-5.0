@@ -1094,6 +1094,7 @@ td:last-child {
 .vendor-naver { color: var(--color-vendor-green); background: var(--color-vendor-green-soft); }
 .vendor-29cm { color: var(--color-vendor-gray); background: var(--color-vendor-gray-soft); }
 .vendor-hyundai { color: var(--color-vendor-orange); background: var(--color-vendor-orange-soft); }
+.vendor-group-purchase { color: var(--color-vendor-group-purchase); background: var(--color-vendor-group-purchase-soft); }
 .vendor-default { color: #666; background: #f5f5f6; }
 .table-scroll .item-row > td[data-label="참고사항"] {
   height: auto;
