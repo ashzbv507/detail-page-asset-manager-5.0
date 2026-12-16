@@ -28,6 +28,17 @@ test('private and shared tables reuse their actual preview, copy and store actio
     assert.match(source, /event\.stopPropagation\(\)/);
   }
 });
+
+test('main and shared tables use the same theme and base table styles', () => {
+  const main = fs.readFileSync(path.join(root, 'app/page.tsx'), 'utf8');
+  const shared = fs.readFileSync(path.join(root, 'app/share/[token]/ShareViewer.tsx'), 'utf8');
+  for (const source of [main, shared]) {
+    assert(source.includes('<main className={`ta-preview '));
+    assert(source.includes('<div className="table-scroll"><table>'));
+    assert.match(source, /import \{ vendorClass \} from [^\n]+\/vendor-style";/);
+  }
+  assert(shared.includes('읽기 전용 공유 링크'));
+});
 test('mobile notes are hidden, repeated names are muted and options stay available', () => {
   assert.match(css, /data-label="참고사항"\] \{ display: none; \}/);
   assert.match(css, /data-label="제품명"\]\s*\{[^}]*opacity: \.55;/s);

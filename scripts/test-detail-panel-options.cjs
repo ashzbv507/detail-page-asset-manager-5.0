@@ -91,6 +91,17 @@ function infoGrid(Panel, task) {
   return grid;
 }
 
+test('shared and main detail panels render the same vendor badges', () => {
+  const task = { ...example, vendors: ['컬리 ONLY', '현대 ONLY', '29cm ONLY', '공동구매'] };
+  const mainGrid = infoGrid(panels[0][1], task);
+  const shareGrid = infoGrid(panels[1][1], task);
+  assert.equal(shareGrid, mainGrid);
+  for (const style of ['kurly', 'hyundai', '29cm', 'group-purchase']) {
+    assert(shareGrid.includes(`class="vendor-badge vendor-${style}"`));
+  }
+  assert(shareGrid.includes('>공동구매</span>'));
+});
+
 for (const [label, Panel] of panels) {
   test(`${label}: Drive and NAS headings follow the brand without changing saved paths`, () => {
     for (const brandKey of ['amante', 'imbedding', 'serendiment', 'sommier', undefined]) {
